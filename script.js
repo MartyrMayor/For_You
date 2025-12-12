@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (index < message.length) {
-            setTimeout(typeMessage, 5);
+            setTimeout(typeMessage, 75);
         } else {
             // Reveal sections after typing
             setTimeout(() => {
