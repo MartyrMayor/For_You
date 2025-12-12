@@ -11,11 +11,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Typing Effect
     const message = `
-    So… here we are.<br/><br/>
-    I know this day might not be your favourite, and that’s okay.<br/>
-    This isn’t about birthdays — it’s about you.<br/><br/>
-    And since you somehow allow me to exist in your life,<br/>
-    I thought I should at least make you smile today.
+    So so so and here we are with the worst day of your life<br/>
+    The day that started all the problems and is still creating more every year<br/>
+    But this is also the day when a very very very special person was born. This person is someone I highly valued and admired since I was a child (Okay, I still am, geez). <br/> <br/>
+    Achha this is not really a typical birthday wish (You know we both hate that!). It is me grabbing the opportunity of this being a special day to do something special since its always you doing something for me and I always want to give something in return but hardly get a chance to (I am not as good as you).<br/><br/>
+    Now I know this is nothing as compared to your friendship and care but ab IITian dost banaya hai to jhelo :-).<br/><br/>
+    Anyway, here is a small effort from your biggest fanboy ever.
+    
+    
     `;
 
     let index = 0;
@@ -45,9 +48,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     document.getElementById("gameSection").style.display = "block";
                     setTimeout(() => {
                         document.getElementById("endSection").style.display = "block";
-                    }, 150);
-                }, 150);
-            }, 80);
+                    }, 1500);
+                }, 1500);
+            }, 800);
         }
     }
 
@@ -97,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
         else if(i<67) inner.innerHTML = "🌺";
         else inner.innerHTML = "🌼";
         
-        conf.style.height = Math.random() * 100 +"px";
+        conf.style.height = Math.random() * 90 +"px";
         conf.style.width = conf.style.height;
         conf.style.fontSize = conf.style.height;
 
@@ -105,7 +108,73 @@ document.addEventListener("DOMContentLoaded", () => {
 
         conf.addEventListener("animationend", () => conf.remove());
     }
+       
+    document.getElementById("feedbackSection").style.display="block";
 };
+
+// ⭐ Five-Star Rating System
+const stars = document.querySelectorAll(".stars span");
+const msgBox = document.getElementById("starMessage");
+const waBtn = document.getElementById("whatsappBtn");
+
+const messages = {
+    1: "Hmm T_T",
+    2: "At least Hmm nahi boli",
+    3: "Not bad actually.",
+    4: "I am surprised(by my skills)",
+    5: "I didn't know it was possible to get 5 stars >.< ! Thank you soo much!"
+};
+
+let selectedRating = 0;
+
+// Hover effect
+stars.forEach(star => {
+    star.addEventListener("mouseover", () => {
+        const value = parseInt(star.dataset.star);
+
+        stars.forEach(s => {
+            s.classList.toggle("active", parseInt(s.dataset.star) <= value);
+        });
+
+        msgBox.classList.remove("hidden");
+        msgBox.textContent = messages[value];
+    });
+});
+
+// Remove temporary hover highlight when not clicked yet
+document.querySelector(".stars").addEventListener("mouseleave", () => {
+    if (selectedRating === 0) {
+        stars.forEach(s => s.classList.remove("active"));
+        msgBox.classList.add("hidden");
+    }
+});
+
+// Click to lock rating
+stars.forEach(star => {
+    star.addEventListener("click", () => {
+        selectedRating = parseInt(star.dataset.star);
+
+        stars.forEach(s =>
+            s.classList.toggle("active", parseInt(s.dataset.star) <= selectedRating)
+        );
+
+        msgBox.classList.remove("hidden");
+        msgBox.textContent = messages[selectedRating];
+
+        setTimeout(() => {
+            waBtn.classList.remove("hidden");
+        }, 700);
+    });
+});
+
+// WhatsApp redirect
+waBtn.onclick = () => {
+    const number = "8299679397";  // e.g. "919876543210"
+    const msg = encodeURIComponent(`Hey! I rated your website ${selectedRating} stars ⭐`);
+    window.open(`https://wa.me/${number}?text=${msg}`, "_blank");
+};
+
+
 
 });
 
